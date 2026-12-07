@@ -29,22 +29,49 @@ function generateType(typeName, typeSchema) {
 }
 
 function getGeneratedCode(typeName, typeSchema) {
-  const generatedType = getGeneratedType(typeSchema);
+  let imports = { value: "" };
 
-  return `export type ${typeName} = ${generatedType};`;
+  const generatedType = getGeneratedType(typeSchema, imports, "");
+
+  return `${imports.value}\n\nexport type ${typeName} = ${generatedType};`;
 }
 
-function getGeneratedType(typeSchema) {
+function getGeneratedType(typeSchema, imports, tab) {
   const schemaType = typeSchema.type;
+  
+  if (typeSchema.$ref) {
+    const imported_type = typeSchema.$ref.replaceAll("#/components/schemas/", "");
+    const importStatement = `import { ${imported_type} } from "./${imported_type}";\n`;
+
+    if (!imports.value.includes(importStatement)) {
+      imports.value += importStatement;
+    }
+
+    return imported_type;
+  }
 
   // TO DO: Generate typescript code from schema
   switch (schemaType) {
-    case "number":
-    case "integer":
-    case "string":
-    case "boolean":
+    case "number": return "number";
+    case "integer": return "number";
+    case "string": return "string";
+    case "boolean": return "boolean";
     case "array":
-    case "object":
+    case "object": {
+      if (!typeSchema.properties) {
+        return "";
+      }
+
+      let properties = "";
+
+      for (const [name, value] of Object.entries(typeSchema.properties)) {
+        let modifier = typeSchema.required?.includes(name) ? "" : "?";
+        let propertyType = getGeneratedType(value, imports, tab + "    ") || "unknown";
+        properties += `${tab}    ${name}${modifier}: ${propertyType};\n`;
+      }
+
+      return `{\n${properties}${tab}}`;
+    }
     default:
       return "";
   }
