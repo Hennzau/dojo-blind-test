@@ -146,8 +146,9 @@ export const spotifyApi = (): Plugin => ({
         }
       } catch (error) {
         const status = error instanceof HttpError ? error.status : 500;
+        console.error(error); // temporaire
         send(status, { error: (error as Error).message });
       }
-    });
+        });
   },
 });
