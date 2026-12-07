@@ -1,6 +1,7 @@
+import { AlbumObject } from "./AlbumObject";
 
 
 export type SavedAlbumObject = {
     added_at?: string;
-    album?: unknown;
+    album?: AlbumObject;
 };

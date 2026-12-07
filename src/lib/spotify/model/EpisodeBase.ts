@@ -1,3 +1,7 @@
+import { ExternalUrlObject } from "./ExternalUrlObject";
+import { ImageObject } from "./ImageObject";
+import { ResumePointObject } from "./ResumePointObject";
+import { EpisodeRestrictionObject } from "./EpisodeRestrictionObject";
 
 
 export type EpisodeBase = {
@@ -6,19 +10,19 @@ export type EpisodeBase = {
     html_description: string;
     duration_ms: number;
     explicit: boolean;
-    external_urls: unknown;
+    external_urls: ExternalUrlObject;
     href: string;
     id: string;
-    images: unknown;
+    images: ImageObject[];
     is_externally_hosted: boolean;
     is_playable: boolean;
     language?: string;
-    languages: unknown;
+    languages: string[];
     name: string;
     release_date: string;
-    release_date_precision: string;
-    resume_point: unknown;
-    type: string;
+    release_date_precision: "year" | "month" | "day";
+    resume_point: ResumePointObject;
+    type: "episode";
     uri: string;
-    restrictions?: unknown;
+    restrictions?: EpisodeRestrictionObject;
 };

@@ -50,13 +50,50 @@ function getGeneratedType(typeSchema, imports, tab) {
     return imported_type;
   }
 
+  if (typeSchema.oneOf) {
+    let union = ""
+    for (const [name, value] of Object.entries(typeSchema.oneOf)) {
+      let propertyType = getGeneratedType(value, imports, "") || "unknown";
+      let modifier = (union.length > 0) ? " | " : "";
+      union += `${modifier}${propertyType}`;
+    }
+    return `(${union})`;
+  }
+
+  if (typeSchema.allOf) {
+    let intersection = ""
+    for (const [name, value] of Object.entries(typeSchema.allOf)) {
+      let propertyType = getGeneratedType(value, imports, "") || "unknown";
+      let modifier = (intersection.length > 0) ? " & " : "";
+      intersection += `${modifier}${propertyType}`;
+    }
+
+    return intersection;
+  }
+
+  
+
   // TO DO: Generate typescript code from schema
   switch (schemaType) {
     case "number": return "number";
     case "integer": return "number";
-    case "string": return "string";
+    case "string": {
+      if (!typeSchema.enum) {
+        return "string";
+      }
+
+      let union = ""
+      for (const [name, value] of Object.entries(typeSchema.enum)) {
+        let modifier = (union.length > 0) ? " | " : "";
+        union += `${modifier}\"${value}\"`;
+      }
+      return `${union}`;  
+    };
     case "boolean": return "boolean";
-    case "array":
+    case "array": {
+      const itemType = getGeneratedType(typeSchema.items, imports, tab + "    ") || "unknown";
+      return `${itemType}[]`;
+    }
     case "object": {
       if (!typeSchema.properties) {
         return "";

@@ -1,3 +1,7 @@
+import { PagingObject } from "./PagingObject";
+import { PlaylistTrackObject } from "./PlaylistTrackObject";
 
 
-export type PagingPlaylistTrackObject = ;
+export type PagingPlaylistTrackObject = PagingObject & {
+    items?: PlaylistTrackObject[];
+};

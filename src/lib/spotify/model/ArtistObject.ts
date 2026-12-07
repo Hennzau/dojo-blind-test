@@ -1,14 +1,17 @@
+import { ExternalUrlObject } from "./ExternalUrlObject";
+import { FollowersObject } from "./FollowersObject";
+import { ImageObject } from "./ImageObject";
 
 
 export type ArtistObject = {
-    external_urls?: unknown;
-    followers?: unknown;
-    genres?: unknown;
+    external_urls?: ExternalUrlObject;
+    followers?: FollowersObject;
+    genres?: string[];
     href?: string;
     id?: string;
-    images?: unknown;
+    images?: ImageObject[];
     name?: string;
     popularity?: number;
-    type?: string;
+    type?: "artist";
     uri?: string;
 };
