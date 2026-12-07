@@ -11,6 +11,8 @@ import {
   type TrackSource,
 } from './lib/sources';
 
+import { getUsersSavedTracks } from './lib/spotify/api/tracks/tracks';
+
 // La source des morceaux (stratégie) se choisit avec le sélecteur de la page.
 // Le choix est mémorisé dans le navigateur ; par défaut : VITE_TRACK_SOURCE ou "playlist".
 const SOURCE_STORAGE_KEY = 'blindtest-source';
@@ -128,11 +130,7 @@ const App = () => {
     setScore({ good: 0, total: 0 }); // nouvelle source, nouvelle partie
   };
 
-  const {
-    data: tracks,
-    error,
-    isLoading,
-  } = useQuery({
+  const { data: tracks, error, isLoading } = useQuery({
     queryKey: ['tracks', sourceName],
     queryFn: () => trackSource.fetchTracks(),
     retry: false,
